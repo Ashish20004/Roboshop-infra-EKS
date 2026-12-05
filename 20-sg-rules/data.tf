@@ -27,14 +27,14 @@ data "aws_ssm_parameter"  "rabbitmq_sg_id"{
     name    = "/${var.project}/${var.environment}/rabbitmq.sg_id"
 }
 
-data "aws_ssm_parameter" ingress_alb_sg_id {
-    name    = "/${var.project}/${var.environment}/ingress-alb.sg_id"
+data "aws_ssm_parameter" "ingress_alb_sg_id" {
+    name    = "/${var.project}/${var.environment}/ingress_alb.sg_id"
 }
 
-data "aws_ssm_parameter" eks_control_plane_sg_id {
+data "aws_ssm_parameter" "eks_control_plane_sg_id" {
     name    = "/${var.project}/${var.environment}/eks_control_plane.sg_id"
 }
 
-data "aws_ssm_parameter" eks_node_group_sg_id {
+data "aws_ssm_parameter" "eks_node_group_sg_id" {
     name    = "/${var.project}/${var.environment}/eks_node_group.sg_id"
 }
