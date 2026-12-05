@@ -90,7 +90,7 @@ resource "aws_security_group_rule" "eks_node_group_eks_control_plane" {
     type            = "ingress"
     from_port       = 0
     to_port         = 0
-    protocol        = [-1]
+    protocol        = "-1"
     source_security_group_id = local.eks_node_group_sg_id
     security_group_id = local.eks_control_plane_sg_id
 }
@@ -98,7 +98,8 @@ resource "aws_security_group_rule" "eks_control_plane_eks_node_group" {
     type            = "ingress"
     from_port       = 0
     to_port         = 0
-    protocol        = [-1]
+    protocol        = "-1"
     source_security_group_id = local.eks_control_plane_sg_id
     security_group_id = local.eks_node_group_sg_id
 }
+
